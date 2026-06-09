@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- app/src/main/AndroidManifest.xml -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Izin internet wajib untuk Retrofit -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="ASAS Admin"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Asas"
+        android:usesCleartextTraffic="true">
+        <!--
+            ⚠️ usesCleartextTraffic="true" diperlukan untuk HTTP (localhost)
+            Pada produksi, gunakan HTTPS dan hapus atribut ini
+        -->
+
+        <!-- Splash / Entry point -->
+        <activity
+            android:name=".ui.LoginActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".ui.RegisterActivity"     android:exported="false" />
+        <activity android:name=".ui.DashboardActivity"   android:exported="false" />
+        <activity android:name=".ui.ProductFormActivity" android:exported="false" />
+
+    </application>
+</manifest>
